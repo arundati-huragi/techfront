@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Tech Cart</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#products">Products</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 pt-5">
+        <div id="product-details" class="row">
+            <!-- Product details will be populated here -->
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            { id: 1, name: "iPhone 15 Pro", price: 999, category: "Smartphones", image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400&h=300&fit=crop", rating: 4.8, description: "Latest iPhone with advanced camera and A17 Pro chip", inStock: true },
+            { id: 2, name: "MacBook Pro 16\"", price: 2499, category: "Laptops", image: "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=400&h=300&fit=crop", rating: 4.9, description: "Powerful laptop for professionals and creatives", inStock: true },
+            { id: 3, name: "Samsung Galaxy S23", price: 799, category: "Smartphones", image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&h=300&fit=crop", rating: 4.7, description: "Android flagship with excellent camera system", inStock: true },
+            { id: 4, name: "Apple Watch Series 9", price: 399, category: "Wearables", image: "https://images.unsplash.com/photo-1579586337278-3d4565f16c4a?w=400&h=300&fit=crop", rating: 4.6, description: "Advanced smartwatch with health monitoring", inStock: true },
+            { id: 5, name: "Sony WH-1000XM5", price: 349, category: "Audio", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop", rating: 4.8, description: "Industry-leading noise canceling headphones", inStock: true },
+            { id: 6, name: "Dell XPS 13", price: 1299, category: "Laptops", image: "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?w=400&h=300&fit=crop", rating: 4.5, description: "Ultra-thin laptop with stunning display", inStock: true },
+            { id: 7, name: "iPad Pro", price: 1099, category: "Tablets", image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400&h=300&fit=crop", rating: 4.7, description: "Professional tablet with M2 chip", inStock: true },
+            { id: 8, name: "Bose QuietComfort", price: 279, category: "Audio", image: "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400&h=300&fit=crop", rating: 4.6, description: "Comfortable headphones with great sound", inStock: true }
+        ];
+
+        function loadProductDetails() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = parseInt(urlParams.get('id'));
+            const product = products.find(p => p.id === productId);
+
+            if (product) {
+                const productDetailsDiv = document.getElementById('product-details');
+                productDetailsDiv.innerHTML = `
+                    <div class="col-md-6">
+                        <img src="${product.image}" class="img-fluid" alt="${product.name}">
+                    </div>
+                    <div class="col-md-6">
+                        <h2>${product.name}</h2>
+                        <p><strong>Price:</strong> $${product.price}</p>
+                        <p><strong>Category:</strong> ${product.category}</p>
+                        <p><strong>Rating:</strong> ${product.rating}/5</p>
+                        <p><strong>Status:</strong> ${product.inStock ? 'In Stock' : 'Out of Stock'}</p>
+                        <p>${product.description}</p>
+                        <button class="btn btn-primary" id="add-to-cart">Add to Cart</button>
+                    </div>
+                `;
+            } else {
+                document.getElementById('product-details').innerHTML = '<h4>Product not found</h4>';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadProductDetails);
+    </script>
+</body>
+</html>

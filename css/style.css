@@ -1,0 +1,35 @@
+/* Global Styles */
+:root {
+    --primary-color: #1c324a; /* Original primary color */
+    --secondary-color: #bb0d0d; /* Light background */
+}
+
+body {
+    font-family: 'Helvetica, sans-serif'; /* Original font */
+    padding-top: 76px; /* Account for fixed navbar */
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #a43535 0%, #00cf61ef 100%); /* Original background */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+/* Buttons */
+.btn-primary {
+    background: var(--primary-color); /* Original button color */
+    border: none;
+    border-radius: 25px;
+    padding: 10px 25px;
+    font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-section {
+        text-align: center;
+        padding: 2rem 0;
+    }
+}
